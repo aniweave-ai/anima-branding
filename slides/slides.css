@@ -2057,6 +2057,7 @@ body { background: var(--depth-100); font-family: var(--deck-font); color: var(-
 .option-axis { display: grid; grid-template-columns: calc(170px * var(--u)) repeat(var(--cols, 3), minmax(0, 1fr)); }
 .option-axis > * { padding: var(--deck-space-1) var(--deck-space-4) var(--deck-space-1) 0; border-top: 2px solid var(--s-line); font-size: var(--deck-fs-caption); color: var(--s-text); text-wrap: pretty; }
 .option-axis > b { font-weight: var(--deck-fw-semibold); color: var(--s-accent); }
+.deck .slide .option-axis > b + span { margin-top: 0; }
 .option-axis > :is(.option-axis-head, .option-axis-corner) { position: relative; border-top: 0; padding-top: calc(38px * var(--u)); padding-bottom: var(--deck-space-2); }
 .option-axis-head { display: flex; flex-direction: column; gap: var(--deck-space-1); }
 .option-axis-head::before { content: ""; position: absolute; left: 0; right: 0; top: calc(11px * var(--u)); border-top: 2px solid var(--s-line-strong); }
