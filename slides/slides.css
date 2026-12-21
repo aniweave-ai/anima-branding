@@ -897,13 +897,17 @@ body { background: var(--depth-100); font-family: var(--deck-font); color: var(-
 .slide.ground-flow.is-faint { background-image: linear-gradient(color-mix(in srgb, var(--deck-ground-page) 55%, transparent), color-mix(in srgb, var(--deck-ground-page) 55%, transparent)), var(--flow, none); }
 
 /* 玻璃面板：.panel-dark 加 .panel-flow ＋ .flow-NN，深色底換成官網「四層架構」那種 Sky 底＋流動玻璃，字改回深色。
-   版面跟 .panel-dark 一樣；一頁最多一塊，算進整份簡報約 5 頁的液態玻璃額度。挑玻璃跟文字錯開的那張。 */
+   版面跟 .panel-dark 一樣；一頁最多一塊，算進整份簡報約 5 頁的液態玻璃額度。挑玻璃跟文字錯開的那張。
+   上面有字，所以底圖跟展示台 .stage 一樣模糊，前面的字和白色內層才跳得出來。 */
 .slide .panel-dark.panel-flow, .slide .ratio-part.panel-dark.panel-flow {
-  background: var(--deck-ground-sky) var(--flow, none) var(--flow-pos, 50% 50%) / cover no-repeat;
+  position: relative; overflow: hidden; isolation: isolate; background: var(--deck-ground-sky);
   --s-text: var(--deck-text); --s-strong: var(--deck-text-strong); --s-muted: var(--deck-text-muted);
   --s-accent: var(--deck-text-accent); --s-line: var(--deck-line); --s-line-strong: var(--deck-line-strong);
   --s-card: var(--deck-card-bg-alt); color: var(--s-text); }
+.slide .panel-dark.panel-flow::before { content: ""; position: absolute; inset: -20px; z-index: -1; filter: blur(var(--deck-stage-blur));
+  background: var(--deck-ground-sky) var(--flow, none) var(--flow-pos, 50% 50%) / cover no-repeat; }
 .panel-flow .chip { background: var(--deck-card-bg-alt); }   /* Sky 底上 Sky 50 的 chip 看不出來，改白底 */
+.panel-flow > :is(.list, p, .card-text, .kpi-text), .panel-flow .chip { box-shadow: var(--deck-glass-shadow-soft); }
 /* 玻璃上的清單、內文壓在流動玻璃的亮紋上讀不清楚：墊一塊白色內層，玻璃上只留標題、數字、短標籤 */
 :is(.panel-flow, .glass) > :is(.list, p, .card-text, .kpi-text) { background: var(--deck-card-bg-alt); border-radius: var(--deck-radius-md); padding: var(--deck-space-3); }
 
@@ -1405,8 +1409,8 @@ body { background: var(--depth-100); font-family: var(--deck-font); color: var(-
   .slide-frame > .slide { position: relative; transform: none; }
   .deck > .slide { break-after: page; }
   .deck-progress, .deck-toggle { display: none; }
-  /* 展示台上的柔和陰影疊在模糊底圖上，Chrome 印成 PDF 會變成灰色方塊：列印時拿掉 */
-  .stage * { box-shadow: none !important; }
+  /* 展示台、玻璃面板上的柔和陰影疊在模糊底圖上，Chrome 印成 PDF 會變成灰色方塊：列印時拿掉 */
+  :is(.stage, .panel-flow) * { box-shadow: none !important; }
   /* PDF：長陰影會變灰塊、backdrop-filter 會讓裡面的圖消失，改成只留光邊＋半透明白框 */
   .cover-glass { box-shadow: inset 0 0 0 1px var(--deck-glass-ring) !important; -webkit-backdrop-filter: none; backdrop-filter: none;
     background: color-mix(in srgb, var(--deck-ground-page) 45%, transparent); }
