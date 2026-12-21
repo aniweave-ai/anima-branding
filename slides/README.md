@@ -376,13 +376,14 @@ Sky 500（`--deck-brand`）只當識別點（logo、小圓點），不當文字�
 | 流動玻璃底圖 | `.ground-flow` ＋ `.flow-01`～`.flow-13` | 封面、結尾，中間最多再一頁 |
 | 玻璃框 | `.glass` ＞ `.glass-in` | 包住產品畫面；只放在流動玻璃底圖或有色底上 |
 | 展示台 | `.stage` ＋ `.flow-NN` | 產品在做事的示意（群組對話、操作畫面） |
-| 玻璃面板 | `.panel-dark.panel-flow` ＋ `.flow-NN` | 深色面板的淺色版（照官網「四層架構」）：Sky 底＋流動玻璃、深色字、chip 改白底。版面跟深色面板一樣，一頁最多一塊 |
+| 玻璃面板 | `.panel-dark.panel-flow` ＋ `.flow-NN` | 深色面板的淺色版（照官網「四層架構」）：Sky 底＋模糊的流動玻璃、深色字、chip 改白底。版面跟深色面板一樣，一頁最多一塊 |
 
 - 底圖 13 張在 `anima-brand/assets/backgrounds/flow/`，已轉成 JPG（PDF 不會拆圖）。每張都有一塊留白給文字，挑玻璃跟文字錯開的那張；`slides.css` 裡每張都註明玻璃在哪一側。
 - token：`--deck-glass-bg`（白 32%）、`--deck-glass-ring`（白 70%）、`--deck-glass-backdrop`（blur 20px＋saturate 140%）、`--deck-glass-pad` 10px、`--deck-glass-shadow`、`--deck-stage-blur` 10px。
 - 字多的頁要壓淡底圖，加 `.is-faint`。
+- **上面疊字或 UI 的玻璃，底圖要模糊**：展示台（`.stage`）、玻璃面板（`.panel-flow`）的底圖會自動模糊（`--deck-stage-blur`），前面的字、白色內層、對話框才跳得出來；白色內層和 chip 加柔和陰影（`--deck-glass-shadow-soft`）。只放圖、上面不壓東西的 `.art` 保持清楚。不要自己用 `.art` 墊在字或 UI 底下。
 - 玻璃是放圖和短標籤（標題、數字、chip）用的；清單、內文直接壓在玻璃上讀不清楚，要放在白色內層上。玻璃面板（`.panel-flow`）、玻璃框（`.glass`）裡直接放的 `.list`、`p` 會自動墊白色內層（`--deck-card-bg-alt`）。
-- 列印時展示台上的陰影會自動拿掉（Chrome 會把它印成灰色方塊）。
+- 列印時展示台、玻璃面板上的陰影會自動拿掉（Chrome 會把它印成灰色方塊）。
 
 ## sales deck 現有顏色對照（v1.3 色階外的 26 色）
 
